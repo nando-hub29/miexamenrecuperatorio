@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Clasificador Web de Evidencias OVNI</title>
+        <link rel="stylesheet" href="css/estilos.css">
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                <div class="logo">OV</div>
+                <div>
+                    <div style="font-weight:700">Clasificador Web de Evidencias OVNI</div>
+                    <div style="font-size:0.85rem;color:var(--muted)">Simulador interactivo</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="archivos.html">Archivos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="promo card" style="margin:12px auto;max-width:1100px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+                <strong>Próxima película:</strong> <span style="font-weight:700">Descartes — Los expedientes</span>
+                <div style="color:var(--muted);font-size:0.9rem">Inspirada en la desclasificación reciente de archivos OVNI. Estreno próximamente.</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+                <a class="primary" href="#" onclick="window.open('https://www.war.gov/ufo/?releaseDate=Release+02','_blank')">Ver recursos oficiales</a>
+                <button id="btnImportar" class="ghost">Importar imágenes</button>
+            </div>
+        </div>
+
+        <main>
+            <section class="hero">
+                <div class="card">
+                    <h2 class="title">Ingreso de Evidencia</h2>
+                    <p class="subtitle">Complete los campos para evaluar la confiabilidad de la evidencia.</p>
+
+                    <form id="ovniForm">
+                        <label>Nombre del reporte
+                            <input type="text" id="nombre" placeholder="Ej: Avistamiento Córdoba - 2026" required>
+                        </label>
+
+                        <label>Lugar del avistamiento
+                            <input type="text" id="lugar" placeholder="Ciudad / Provincia" required>
+                        </label>
+
+                        <label>Cantidad de testigos
+                            <input type="number" id="testigos" min="0" placeholder="0">
+                        </label>
+
+                        <label>¿Existe video?
+                            <select id="video"><option value="0">No</option><option value="3">Sí (3 pts)</option></select>
+                        </label>
+
+                        <label>¿Existe imagen?
+                            <select id="imagen"><option value="0">No</option><option value="2">Sí (2 pts)</option></select>
+                        </label>
+
+                        <fieldset>
+                            <legend>Otros detalles</legend>
+                            <label><input type="checkbox" id="radar"> Detectado por radar (+4)</label>
+                            <label><input type="checkbox" id="explicacion"> Sin explicación científica clara (+3)</label>
+                        </fieldset>
+
+                        <label>Descripción breve
+                            <textarea id="descripcion" placeholder="Opcional: observaciones, hora, condiciones climáticas..."></textarea>
+                        </label>
+
+                        <div class="controls">
+                            <button type="button" id="btnCalcular" class="primary">Calcular Confiabilidad</button>
+                            <button type="reset" class="ghost">Reiniciar</button>
+                        </div>
+                    </form>
+
+                    <div id="resultado" class="result card" style="margin-top:12px">Aquí aparecerá el resultado.</div>
+                </div>
+
+                <aside>
+                    <div class="card">
+                        <h3 class="title">Galería de ejemplo</h3>
+                        <p class="subtitle">Imágenes sugeridas para acompañar reportes.</p>
+                        <div class="gallery">
+                            <img src="img/ufo1.jpg" alt="ufo 1">
+                            <img src="img/ufo2.jpg" alt="ufo 2">
+                            <img src="img/ufo3.jpg" alt="ufo 3">
+                        </div>
+                        <p style="margin-top:10px;color:var(--muted);font-size:0.9rem">Puedes descargar estas imágenes con el comando proporcionado abajo.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <footer>
+                <p>Proyecto Recuperatorio - Programación Web I — Entrega 2026</p>
+            </footer>
+        </main>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contacto - Clasificador OVNI</title>
+    <link rel="stylesheet" href="css/estilos.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">OV</div>
+        <div>
+          <div style="font-weight:700">Clasificador Web de Evidencias OVNI</div>
+          <div style="font-size:0.85rem;color:var(--muted)">Contacto</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="archivos.html">Archivos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section style="max-width:700px;margin:26px auto;padding:0 18px">
+        <div class="card">
+          <h2 class="title">Contacto</h2>
+          <p class="subtitle">¿Tienes dudas o quieres enviar sugerencias sobre el proyecto? Escribe aquí.</p>
+
+          <form id="contactForm">
+            <label>Nombre
+              <input type="text" id="c_nombre" required>
+            </label>
+            <label>Email
+              <input type="email" id="c_email" required>
+            </label>
+            <label>Mensaje
+              <textarea id="c_mensaje" required></textarea>
+            </label>
+            <div class="controls">
+              <button type="submit" class="primary">Enviar mensaje</button>
+              <button type="reset" class="ghost">Limpiar</button>
+            </div>
+          </form>
+
+          <div id="contactResult" style="margin-top:12px;color:var(--muted)"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Proyecto Recuperatorio - Programación Web I — Contacto</p>
+      </footer>
+    </main>
+
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const nombre = document.getElementById('c_nombre').value.trim();
+        const email = document.getElementById('c_email').value.trim();
+        const msg = document.getElementById('c_mensaje').value.trim();
+        if(!nombre||!email||!msg){
+          document.getElementById('contactResult').textContent = 'Complete todos los campos.';
+          return;
+        }
+        document.getElementById('contactResult').textContent = 'Gracias, mensaje recibido (simulado).';
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

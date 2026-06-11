@@ -1,0 +1,57 @@
+:root{
+  --bg:#0b0f1a;
+  --card:#0f1724;
+  --accent:#e94560;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0; background: radial-gradient(1200px 600px at 10% 10%, rgba(233,69,96,0.07), transparent 10%), linear-gradient(180deg,#071024 0%, var(--bg) 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+header{padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem}
+header .brand{display:flex;align-items:center;gap:.75rem}
+.logo{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff8a5b);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+nav ul{display:flex;gap:1rem;list-style:none;padding:0;margin:0;color:var(--muted)}
+main{max-width:1100px;margin:24px auto;padding:0 18px}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), var(--glass)); border:1px solid rgba(255,255,255,0.04); padding:20px; border-radius:12px}
+.title{font-size:1.5rem;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 16px}
+form label{display:block;margin-bottom:10px;font-size:0.95rem;color:#dfe9f8}
+input[type=text], input[type=number], select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:1px dashed rgba(255,255,255,0.03);padding:10px;border-radius:8px;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button.primary{background:linear-gradient(90deg,var(--accent),#ff8a5b);border:none;color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(233,69,96,0.12);transition:transform .12s ease}
+button.primary:hover{transform:translateY(-3px)}
+button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 14px;border-radius:10px;cursor:pointer}
+.result{margin-top:14px;padding:14px;border-radius:10px;text-align:center;border:2px solid rgba(255,255,255,0.04)}
+.result .score{font-size:1.2rem;font-weight:700}
+.result.strong{background:linear-gradient(90deg, rgba(58,214,109,0.08), transparent);border-color:rgba(58,214,109,0.6);color:#9ef0b6}
+.result.medium{background:linear-gradient(90deg, rgba(255,210,74,0.06), transparent);border-color:rgba(255,210,74,0.6);color:#fff0b3}
+.result.weak{background:linear-gradient(90deg, rgba(255,107,107,0.06), transparent);border-color:rgba(255,107,107,0.6);color:#ffd6d6}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+.meta{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:0.9rem}
+footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted)}
+/* Hover and interactive styles */
+.gallery img{transition:transform .18s ease, box-shadow .18s ease;cursor:pointer}
+.gallery img:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.promo{border-left:4px solid var(--accent)}
+
+/* Lightbox modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.7);display:flex;align-items:center;justify-content:center;z-index:1200;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{max-width:90%;max-height:90%;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 20px 50px rgba(2,6,23,0.7)}
+.modal img{max-width:100%;max-height:70vh;border-radius:8px;display:block}
+.modal .caption{color:var(--muted);margin-top:8px;text-align:center}
+
+/* Result rating stars */
+.stars{display:inline-flex;gap:6px;align-items:center}
+.star{font-size:1.1rem;cursor:pointer;opacity:0.6;transition:transform .12s ease,opacity .12s}
+.star:hover{transform:scale(1.15);opacity:1}
+
+@keyframes popIn{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.card{animation:popIn .18s ease}
+@media(max-width:920px){.hero{grid-template-columns:1fr;}.gallery img{height:100px}}
+@media(max-width:520px){.gallery{grid-template-columns:repeat(2,1fr)}header{padding:.6rem}}
+
